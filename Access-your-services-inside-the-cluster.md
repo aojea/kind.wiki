@@ -6,14 +6,15 @@ If you are using Windows or Mac you have to deal with the problems of the [docke
 
 There are different alternatives, one is using the HostPort feature to expose Pods ports, but has the limitation that you have to know in advance which node will host the Pod.
 
-You can access the pod directly using the following configuration
+https://github.com/kubernetes-sigs/kind/pull/637#issuecomment-531108592
+
+An example can be:
 
 ```
 kind: Cluster
 apiVersion: kind.sigs.k8s.io/v1alpha3
 nodes:
 - role: control-plane
-- role: worker
   extraPortMappings:
   - containerPort: 80
     hostPort: 80
